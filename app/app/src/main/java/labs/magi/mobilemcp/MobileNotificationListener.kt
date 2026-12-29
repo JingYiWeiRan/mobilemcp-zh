@@ -15,7 +15,7 @@ import org.json.JSONObject
 /**
  * Second service: reads the notification shade (incl. OTP codes, which the
  * owner explicitly allowed) and triggers actions/replies. Enabled by the
- * user in Settings → 通知使用权（读通知/验证码）.
+ * user in Settings → 通知使用权.
  *
  * Known failure mode: after an overlay update or toggling the setting, the
  * system may leave the grant in place without binding the service
@@ -35,9 +35,9 @@ class MobileNotificationListener : NotificationListenerService() {
             fail(
                 "NO_NOTIFICATION_ACCESS",
                 if (ctx != null && granted(ctx))
-                    "通知使用权已授予但监听服务未连接，已请求系统重绑；稍等几秒重试，或在 MobileMCP 里点「通知使用权（读通知/验证码）」修复。"
+                    "通知使用权已授予但监听服务未连接，已请求系统重绑；稍等几秒重试，或在 MobileMCP 里点「通知使用权」修复。"
                 else
-                    "通知使用权（读通知/验证码）未授予。在 MobileMCP 里点「通知使用权（读通知/验证码）」，在系统设置里开启 MobileMCP。",
+                    "通知使用权未授予。在 MobileMCP 里点「通知使用权」，在系统设置里开启 MobileMCP。",
             )
         }
 

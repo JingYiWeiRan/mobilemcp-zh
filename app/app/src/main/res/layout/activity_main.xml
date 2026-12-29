@@ -48,20 +48,20 @@
                 <LinearLayout style="@style/Card">
                     <TextView style="@style/CardTitle" android:text="控制" />
                     <TextView style="@style/Hint"
-                        android:text="接管后智能体立刻停手，直到你交还。通知栏和快捷面板磁贴里也能接管/交还，状态变化会自动通知智能体，不用在聊天里说。" />
+                        android:text="接管后智能体立刻停手，交还后恢复。也可在通知栏或快捷磁贴操作。" />
                     <Button android:id="@+id/takeover" style="@style/BtnPrimary"
-                        android:text="接管手机（让智能体停手）" />
+                        android:text="接管手机" />
                     <Button android:id="@+id/addTile" style="@style/BtnSecondary"
-                        android:text="把「智能体控制」磁贴加到快捷面板" />
+                        android:text="添加「智能体控制」磁贴" />
                     <CheckBox android:id="@+id/backgroundOnly" style="@style/Check"
-                        android:text="仅后台模式（不抢占屏幕操作）" />
+                        android:text="仅后台模式" />
                     <TextView style="@style/Hint"
-                        android:text="开启后只允许查应用列表、读通知、系统控制；禁止读屏、点击、输入、打开应用。关掉它才能让我操作屏幕。" />
+                        android:text="开启后禁止读屏与屏幕操作，仅保留后台查询。" />
                 </LinearLayout>
                 <LinearLayout style="@style/Card">
-                    <TextView style="@style/CardTitle" android:text="仿岛位置微调" />
+                    <TextView style="@style/CardTitle" android:text="仿岛位置" />
                     <TextView style="@style/Hint"
-                        android:text="仿原子岛默认严格屏幕居中，默认高度 30dp、上下偏移 6dp。太高/太矮用下面高度步进（每下 1dp）调到满意，位置偏了点方向键微调（每下 2dp），点一下会预览。" />
+                        android:text="调整高度与偏移，点按即预览。" />
                     <TextView android:id="@+id/islandOffset" android:layout_width="match_parent"
                         android:layout_height="wrap_content" android:layout_marginTop="8dp"
                         android:text="偏移：左右 0dp · 上下 0dp" android:textColor="#E8ECF2" android:textSize="13.5sp" />
@@ -93,7 +93,7 @@
                         <Button android:id="@+id/islandRight" style="@style/BtnSecondary"
                             android:layout_width="64dp" android:layout_marginTop="0dp" android:text="右 →" />
                     </LinearLayout>
-                    <Button android:id="@+id/islandPreview" style="@style/BtnPrimary" android:text="预览仿岛位置" />
+                    <Button android:id="@+id/islandPreview" style="@style/BtnPrimary" android:text="预览仿岛" />
                     <Button android:id="@+id/islandReset" style="@style/BtnSecondary" android:text="重置偏移" />
                 </LinearLayout>
                 <LinearLayout style="@style/Card">
@@ -103,7 +103,7 @@
                         android:text="当前版本" android:textColor="#9AA3B2" android:textSize="13sp" />
                     <Button android:id="@+id/checkUpdate" style="@style/BtnPrimary" android:text="检查更新" />
                     <TextView android:id="@+id/updateStatus" style="@style/Hint"
-                        android:text="更新从你自己的 Hub 下载，安装前会校验文件，系统安装确认保留。" />
+                        android:text="从 Hub 下载更新，安装前校验文件。" />
                 </LinearLayout>
             </LinearLayout>
         </ScrollView>
@@ -127,7 +127,7 @@
                             android:text="开启无障碍服务" />
                     </LinearLayout>
                     <TextView style="@style/Hint"
-                        android:text="智能体操作屏幕靠它。安卓13+ 先到「应用信息→右上角菜单→允许受限设置」，再来开启。" />
+                        android:text="智能体操作屏幕必需。安卓 13+ 需先在应用信息中允许受限设置。" />
                     <Button android:id="@+id/appInfo" style="@style/BtnSecondary"
                         android:text="应用信息（允许受限设置）" />
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -138,10 +138,10 @@
                         <Button android:id="@+id/battery" style="@style/BtnSecondary"
                             android:layout_width="0dp" android:layout_weight="1"
                             android:layout_marginStart="10dp" android:layout_marginTop="0dp"
-                            android:text="允许后台运行（忽略电池优化）" />
+                            android:text="允许后台运行" />
                     </LinearLayout>
                     <TextView style="@style/Hint"
-                        android:text="不允许的话系统会杀掉连接，智能体会突然掉线。" />
+                        android:text="防止系统杀掉连接。" />
                 </LinearLayout>
                 <LinearLayout style="@style/Card">
                     <TextView style="@style/CardTitle" android:text="通知与验证码" />
@@ -153,14 +153,14 @@
                         <Button android:id="@+id/notificationAccess" style="@style/BtnSecondary"
                             android:layout_width="0dp" android:layout_weight="1"
                             android:layout_marginStart="10dp" android:layout_marginTop="0dp"
-                            android:text="通知使用权（读通知/验证码）" />
+                            android:text="通知使用权" />
                     </LinearLayout>
                     <CheckBox android:id="@+id/otpAllowed" style="@style/Check" android:text="允许读取验证码" />
                     <TextView style="@style/Hint"
-                        android:text="开启后智能体能读取最近的验证码并帮你填，读取时会先在顶部胶囊提示「读取验证码」，不显示内容。" />
-                    <CheckBox android:id="@+id/otpForward" style="@style/Check" android:text="验证码通知转发给智能体" />
+                        android:text="读取时会先在顶部提示，不显示验证码内容。" />
+                    <CheckBox android:id="@+id/otpForward" style="@style/Check" android:text="转发验证码通知" />
                     <TextView style="@style/Hint"
-                        android:text="有验证码的通知一到就转发给智能体并记入「信箱」，转发时顶部胶囊提示，不显示验证码本身。需同时开启上面的「允许读取验证码」。" />
+                        android:text="转发至信箱，不显示验证码本身。需开启「允许读取验证码」。" />
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                         android:layout_marginTop="10dp" android:gravity="center_vertical"
                         android:orientation="horizontal">
@@ -169,21 +169,21 @@
                         <Button android:id="@+id/notificationPermission" style="@style/BtnSecondary"
                             android:layout_width="0dp" android:layout_weight="1"
                             android:layout_marginStart="10dp" android:layout_marginTop="0dp"
-                            android:text="通知权限（原子岛/通知栏接管）" />
+                            android:text="通知权限" />
                     </LinearLayout>
                     <TextView style="@style/Hint"
-                        android:text="允许后通知栏常驻显示连接状态（待命/操作中/已接管），通知里带接管/交还按钮，不响铃不震动。不给也能用，顶部仿岛和快捷磁贴照常。" />
+                        android:text="在通知栏显示连接状态与接管按钮，可选。" />
                 </LinearLayout>
                 <LinearLayout style="@style/Card">
-                    <TextView style="@style/CardTitle" android:text="不要给的权限" />
+                    <TextView style="@style/CardTitle" android:text="高级权限（保持关闭）" />
                     <Button android:id="@+id/writeSettings" style="@style/BtnSecondary"
-                        android:text="修改系统设置（不要给）" />
+                        android:text="修改系统设置" />
                     <CheckBox android:id="@+id/commandsAllowed" style="@style/Check"
-                        android:text="允许通过 Shizuku 执行特权命令（保持关闭）" />
+                        android:text="Shizuku 特权命令" />
                     <TextView style="@style/Hint"
-                        android:text="默认关闭。开启后连接的 AI 能执行 shell 级命令、改系统设置。不要开。" />
+                        android:text="开启后可执行 shell 级命令，风险较高。" />
                     <Button android:id="@+id/shizukuPermission" style="@style/BtnSecondary"
-                        android:text="授予 Shizuku 权限（不要点）" />
+                        android:text="授予 Shizuku 权限" />
                 </LinearLayout>
             </LinearLayout>
         </ScrollView>
@@ -197,7 +197,7 @@
                 <LinearLayout style="@style/Card">
                     <TextView style="@style/CardTitle" android:text="Hub 连接" />
                     <TextView style="@style/Hint"
-                        android:text="填入 Hub 地址和设备令牌，点连接。无障碍服务没开的话先去「权限」页开启。" />
+                        android:text="填写 Hub 地址与设备令牌后连接。" />
                     <TextView style="@style/Label" android:text="Hub 地址" />
                     <EditText android:id="@+id/hubUrl" style="@style/Input"
                         android:hint="wss://mobile.example.com" android:importantForAutofill="no"
@@ -320,7 +320,7 @@
                 android:paddingBottom="20dp">
                 <LinearLayout style="@style/Card">
                     <TextView style="@style/CardTitle" android:text="日志" />
-                    <TextView style="@style/Hint" android:text="最近的连接与操作记录，出问题时把这一页截图发给智能体就行。长按可选中复制。" />
+                    <TextView style="@style/Hint" android:text="连接与操作记录，长按可复制。" />
                     <TextView android:id="@+id/log" android:layout_width="match_parent"
                         android:layout_height="wrap_content" android:layout_marginTop="8dp"
                         android:fontFamily="monospace" android:textColor="#7C8698"

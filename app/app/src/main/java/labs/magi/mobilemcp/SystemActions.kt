@@ -80,7 +80,7 @@ class SystemActions(private val svc: MobileAccessibilityService) {
         return JSONObject().put("ok", true).put("levels", levels).put("ringerMode", when (am.ringerMode) { AudioManager.RINGER_MODE_SILENT -> "silent"; AudioManager.RINGER_MODE_VIBRATE -> "vibrate"; else -> "normal" })
     }
 
-    private fun requireWriteSettings() { if (!Settings.System.canWrite(svc)) fail("NO_WRITE_SETTINGS", "Grant \"修改系统设置（不要给）\" from the MobileMCP app first.") }
+    private fun requireWriteSettings() { if (!Settings.System.canWrite(svc)) fail("NO_WRITE_SETTINGS", "Grant \"修改系统设置\" from the MobileMCP app first.") }
 
     fun brightness(p: JSONObject): JSONObject {
         requireWriteSettings(); val cr = svc.contentResolver

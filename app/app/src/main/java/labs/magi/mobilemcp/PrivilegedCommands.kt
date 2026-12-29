@@ -31,7 +31,7 @@ object PrivilegedCommands {
         if (!Prefs.commandsAllowed(ctx)) fail("COMMAND_PERMISSION_REQUIRED", "Enable privileged commands in the phone app.")
         val state = status(ctx)
         if (!state.getBoolean("shizukuRunning")) fail("SHIZUKU_UNAVAILABLE", "Start Shizuku on the phone.")
-        if (!state.getBoolean("shizukuGranted")) fail("SHIZUKU_PERMISSION_REQUIRED", "授予 Shizuku 权限（不要点） in the phone app.")
+        if (!state.getBoolean("shizukuGranted")) fail("SHIZUKU_PERMISSION_REQUIRED", "授予 Shizuku 权限 in the phone app.")
         val list = params.optJSONArray("argv") ?: fail("BAD_ARGS", "argv is required")
         val argv = Array(list.length()) { list.getString(it) }
         if (argv.isEmpty() || argv.size > 64 || argv.any { it.length > 4096 || it.contains('\u0000') }) fail("BAD_ARGS", "Invalid command arguments")

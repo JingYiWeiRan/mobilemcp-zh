@@ -546,16 +546,16 @@ class MainActivity : AppCompatActivity() {
             svc.hub.enabled -> "连接中…"
             else -> "未连接"
         }
-        findViewById<Button>(R.id.notificationAccess).text = "通知使用权（读通知/验证码）: " + when (MobileNotificationListener.state(this)) {
+        findViewById<Button>(R.id.notificationAccess).text = "通知使用权: " + when (MobileNotificationListener.state(this)) {
             MobileNotificationListener.AccessState.CONNECTED -> "已连接"
             MobileNotificationListener.AccessState.GRANTED_UNBOUND -> "已授予但未连接（点此修复）"
             MobileNotificationListener.AccessState.NOT_GRANTED -> "未授予，点这里开启"
         }
         findViewById<Button>(R.id.notificationPermission).text =
-            "通知权限（原子岛/通知栏接管）: " + if (notificationPermitted()) "已允许" else "未允许，点这里申请"
-        findViewById<Button>(R.id.writeSettings).text = "修改系统设置（不要给）: " + if (Settings.System.canWrite(this)) "已授予" else "未授予（保持这样）"
+            "通知权限: " + if (notificationPermitted()) "已允许" else "未允许，点这里申请"
+        findViewById<Button>(R.id.writeSettings).text = "修改系统设置: " + if (Settings.System.canWrite(this)) "已授予" else "未授予（保持这样）"
         findViewById<Button>(R.id.takeover).text =
-            if (Prefs.takeover(this)) "你已接管 · 点此交还智能体" else "接管手机（让智能体停手）"
+            if (Prefs.takeover(this)) "已接管 · 点此交还" else "接管手机"
         log.text = Status.lines().asReversed().joinToString("\n")
     }
 }

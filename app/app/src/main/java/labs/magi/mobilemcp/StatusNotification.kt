@@ -35,13 +35,13 @@ object StatusNotificationState {
     fun text(mode: Mode): String = when (mode) {
         Mode.TAKEOVER -> "智能体的操作指令会被拒绝，直到你交还控制"
         Mode.CONTROLLING -> "智能体正在操作"
-        Mode.IDLE -> "暂无操作；点「接管」可随时让智能体停手"
+        Mode.IDLE -> "暂无操作"
         Mode.DISCONNECTED -> "打开 App 检查连接"
     }
 
     /** Shade action button: 接管 unless already taken over, then 交还. */
     fun actionLabel(mode: Mode): String =
-        if (mode == Mode.TAKEOVER) "交还控制" else "接管（让智能体停手）"
+        if (mode == Mode.TAKEOVER) "交还控制" else "接管"
 }
 
 /**
@@ -128,7 +128,7 @@ object StatusNotification {
                         FORWARD_CHANNEL_ID, "验证码转发提示",
                         NotificationManager.IMPORTANCE_LOW,
                     ).apply {
-                        description = "验证码转发给智能体后在通知栏提示，不遮挡原子岛"
+                        description = "验证码转发后提示"
                         setShowBadge(false)
                         setSound(null, null)
                         enableVibration(false)
@@ -327,7 +327,7 @@ object StatusNotification {
         // creation); re-creating updates the visible name/description.
         nm.createNotificationChannel(
             NotificationChannel(CHANNEL_ID, "智能体连接状态", NotificationManager.IMPORTANCE_LOW).apply {
-                description = "常驻显示智能体的连接状态（待命/操作中/已接管），可点按钮接管或交还"
+                description = "显示连接状态，可接管或交还"
                 setShowBadge(false)
                 setSound(null, null)
                 enableVibration(false)

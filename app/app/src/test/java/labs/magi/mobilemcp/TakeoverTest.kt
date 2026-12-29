@@ -58,8 +58,8 @@ class StatusNotificationStateTest {
         assertEquals("智能体已连接 · 待命", StatusNotificationState.title(StatusNotificationState.Mode.IDLE, ""))
         assertEquals("打开支付宝", StatusNotificationState.title(StatusNotificationState.Mode.CONTROLLING, "打开支付宝"))
         assertEquals("你已接管，智能体已停手", StatusNotificationState.title(StatusNotificationState.Mode.TAKEOVER, "打开支付宝"))
-        assertEquals("接管（让智能体停手）", StatusNotificationState.actionLabel(StatusNotificationState.Mode.IDLE))
-        assertEquals("接管（让智能体停手）", StatusNotificationState.actionLabel(StatusNotificationState.Mode.CONTROLLING))
+        assertEquals("接管", StatusNotificationState.actionLabel(StatusNotificationState.Mode.IDLE))
+        assertEquals("接管", StatusNotificationState.actionLabel(StatusNotificationState.Mode.CONTROLLING))
         assertEquals("交还控制", StatusNotificationState.actionLabel(StatusNotificationState.Mode.TAKEOVER))
     }
 }
