@@ -111,8 +111,8 @@ class MainActivity : AppCompatActivity() {
         findViewById<android.view.View>(R.id.bottomNav).visibility = android.view.View.VISIBLE
         findViewById<android.view.View>(R.id.pageMailDetail).visibility = android.view.View.GONE
         val pages = listOf(R.id.pageHome, R.id.pagePerm, R.id.pageConn, R.id.pageMail)
-        val icons = listOf(R.id.navHomeIcon, R.id.navPermIcon, R.id.navConnIcon, R.id.navMailIconIcon)
-        val labels = listOf(R.id.navHomeLabel, R.id.navPermLabel, R.id.navConnLabel, R.id.navMailLabelLabel)
+        val icons = listOf(R.id.navHomeIcon, R.id.navPermIcon, R.id.navConnIcon, R.id.navMailIcon)
+        val labels = listOf(R.id.navHomeLabel, R.id.navPermLabel, R.id.navConnLabel, R.id.navMailLabel)
         val selected = android.graphics.Color.rgb(0xFF, 0x7A, 0x45)
         val normal = android.graphics.Color.rgb(0x8E, 0x9A, 0xAF)
         pages.forEachIndexed { i, id ->
