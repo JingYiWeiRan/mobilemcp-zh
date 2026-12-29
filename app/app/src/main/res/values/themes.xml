@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fixed dark theme matching the frosted-glass control capsule. -->
+    <style name="Theme.MobileMCP" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">#0F1115</item>
+        <item name="android:statusBarColor">#0F1115</item>
+        <item name="android:navigationBarColor">#0F1115</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="colorPrimary">#FF6B35</item>
+        <item name="colorAccent">#FF6B35</item>
+        <item name="android:textColorPrimary">#F2F4F8</item>
+        <item name="android:textColorSecondary">#9AA3B2</item>
+    </style>
+</resources>
