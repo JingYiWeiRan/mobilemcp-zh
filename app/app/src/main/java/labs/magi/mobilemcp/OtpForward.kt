@@ -25,13 +25,19 @@ object OtpExtract {
         // 12 before it). A long chat notification that merely mentions
         // 验证码 somewhere and contains an unrelated number (phone tail,
         // year) must not forward that number as a code.
-        val codes = codePattern.findAll(text).filter { m ->
+        val near = codePattern.findAll(text).filter { m ->
             keywords.any { k ->
                 (m.range.first - k.range.last in 1..12) ||
                     (k.range.first - m.range.last in 1..12)
             }
         }.map { it.groupValues[1] }.toSet()
-        return if (codes.size == 1) codes.first() else null
+        if (near.size != 1) return null
+        // A second distinct number close behind (备用码 etc.) makes it
+        // ambiguous even if only the first sits right next to the keyword.
+        val others = codePattern.findAll(text).filter { m ->
+            m.groupValues[1] !in near && keywords.any { k -> m.range.first - k.range.last in 1..40 }
+        }
+        return if (others.none()) near.first() else null
     }
 }
 
