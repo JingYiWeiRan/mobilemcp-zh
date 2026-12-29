@@ -21,13 +21,13 @@ object OtpExtract {
     fun extract(text: String): String? {
         val keywords = keyword.findAll(text).toList()
         if (keywords.isEmpty()) return null
-        // The code must sit next to a keyword (within 24 chars after it, or
+        // The code must sit next to a keyword (within 12 chars after it, or
         // 12 before it). A long chat notification that merely mentions
         // 验证码 somewhere and contains an unrelated number (phone tail,
         // year) must not forward that number as a code.
         val codes = codePattern.findAll(text).filter { m ->
             keywords.any { k ->
-                (m.range.first - k.range.last in 1..24) ||
+                (m.range.first - k.range.last in 1..12) ||
                     (k.range.first - m.range.last in 1..12)
             }
         }.map { it.groupValues[1] }.toSet()
