@@ -12,7 +12,9 @@ Companion: [LiveMCP](https://github.com/Magi-Labs/livemcp) does the same for Chr
 
 MobileMCP is for people who want an agent (Claude Code, Cursor, any MCP client) to operate their own phone from anywhere: an Android **accessibility service** (the app) dials out to a **hub** (the server) over WebSocket; agents talk to the hub through MCP. No USB, no ADB, no rooting. The hub also serves a **dashboard** with connected devices, a live activity feed and a per-device live view.
 
-**Status:** active, early (server 0.4.0, app 0.3.0). Verified on a Pixel 7 emulator (API 35) and a OnePlus phone (Android 15). No Play Store listing; the app is sideloaded. Execution-policy unit checks plus scripted verification against real devices.
+**本 fork 状态**：app 0.6.20、server 0.6.0，维护者在 vivo 真机上实测（无障碍控制、仿岛指示、验证码转发、应用内更新）。无应用商店上架，侧载安装。上游状态（server 0.4.0 / app 0.3.0、Pixel 7 模拟器与 OnePlus 验证）见上游仓库。
+
+[![CI](https://github.com/JingYiWeiRan/mobilemcp-zh/actions/workflows/ci.yml/badge.svg)](https://github.com/JingYiWeiRan/mobilemcp-zh/actions/workflows/ci.yml) 每次推送自动跑服务端类型检查/构建、Python 工具测试、安卓单元测试与 APK 构建。CI 产物 `mobilemcp-ci-debug-apk` 为 CI debug 签名，仅验证可构建，**不能覆盖安装**到正式签名版上。
 
 ```
 agent (Claude Code, Codex, …) ──stdio──▶ mobilemcp ──IPC──▶ mobilemcp-hub ◀──WebSocket── MobileMCP app (phone)

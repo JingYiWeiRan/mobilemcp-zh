@@ -18,7 +18,7 @@ class OtpExtractTest {
         assertNull(OtpExtract.extract("验证码 123456，备用码 654321"))
     }
     @Test fun phoneNumberNotCode() {
-        assertNull(OtpExtract.extract("验证码已发送至 13800138000，请查收"))
+        assertNull(OtpExtract.extract("验证码已发送至 13800000000，请查收"))
     }
     @Test fun fourDigitCode() {
         assertEquals("8812", OtpExtract.extract("登录校验码：8812"))
