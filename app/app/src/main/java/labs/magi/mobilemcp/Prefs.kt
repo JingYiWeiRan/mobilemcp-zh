@@ -18,7 +18,7 @@ object Prefs {
     fun otpAllowed(ctx: Context): Boolean = p(ctx).getBoolean("otpAllowed", false)
     fun setOtpAllowed(ctx: Context, value: Boolean) { p(ctx).edit().putBoolean("otpAllowed", value).apply() }
 
-    /** Forward OTP notifications to Muse as hub events. Owner-requested, default on; still requires otpAllowed. */
+    /** Forward OTP notifications to the agent as hub events. Owner-requested, default on; still requires otpAllowed. */
     fun otpForward(ctx: Context): Boolean = p(ctx).getBoolean("otpForward", true)
     fun setOtpForward(ctx: Context, value: Boolean) { p(ctx).edit().putBoolean("otpForward", value).apply() }
 

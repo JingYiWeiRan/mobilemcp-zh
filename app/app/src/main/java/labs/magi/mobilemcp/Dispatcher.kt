@@ -18,7 +18,7 @@ class Dispatcher(private val svc: MobileAccessibilityService) {
         if (deadline.expired()) fail("DEADLINE", "Request expired while queued behind another action")
         // User takeover: reject everything except pure status queries so any agent stops immediately.
         if (Prefs.takeover(svc) && action !in TAKEOVER_ALLOWED) {
-            fail("USER_TAKEOVER", "用户已接管手机，Muse 已停手。等用户在手机上交还控制权后再操作。")
+            fail("USER_TAKEOVER", "用户已接管手机，智能体已停手。等用户在手机上交还控制权后再操作。")
         }
         if (!ExecutionPolicy.allowed(action, Prefs.backgroundOnly(svc))) {
             fail("BACKGROUND_ONLY", "This action uses the screen. Turn off Background only in the phone app to allow it.")
@@ -137,7 +137,7 @@ class Dispatcher(private val svc: MobileAccessibilityService) {
         val results = JSONArray(); var error: String? = null; var completed = 0
         for (i in 0 until steps.length()) {
             if (Prefs.backgroundOnly(svc)) { error = "BACKGROUND_ONLY: mode changed before step $i"; break }
-            if (Prefs.takeover(svc)) { error = "USER_TAKEOVER: 用户已接管手机，Muse 已停手（step $i 前）"; break }
+            if (Prefs.takeover(svc)) { error = "USER_TAKEOVER: 用户已接管手机，智能体已停手（step $i 前）"; break }
             val step = steps.getJSONObject(i); val kind = step.optString("action", "")
             if (kind != "wait") svc.indicator.pulse(IntentText.describeStep(kind, step))
             if (deadline.remaining < 500) { error = "BATCH_TIMEOUT: budget exhausted before step $i ($kind)"; break }

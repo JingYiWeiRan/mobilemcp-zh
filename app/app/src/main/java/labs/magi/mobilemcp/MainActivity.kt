@@ -104,7 +104,7 @@ class MainActivity : AppCompatActivity() {
         }
         findViewById<Button>(R.id.takeover).setOnClickListener {
             val on = TakeoverController.toggle(this)
-            Toast.makeText(this, if (on) "已接管，Muse 已停手" else "已交还 Muse", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, if (on) "已接管，智能体已停手" else "已交还智能体", Toast.LENGTH_SHORT).show()
             render()
         }
         findViewById<Button>(R.id.addTile).setOnClickListener { requestAddTile() }
@@ -153,7 +153,7 @@ class MainActivity : AppCompatActivity() {
             .getJSONArray("messages")
         if (messages.length() == 0) {
             list.addView(TextView(this).apply {
-                text = "📭\n\n暂无转发记录\n有验证码的通知到达后会自动转发给 Muse，\n并出现在这里。"
+                text = "📭\n\n暂无转发记录\n有验证码的通知到达后会自动转发给智能体，\n并出现在这里。"
                 setTextColor(android.graphics.Color.rgb(0x9A, 0xA3, 0xB2)); textSize = 14.5f
                 setLineSpacing(0f, 1.3f)
                 gravity = android.view.Gravity.CENTER
@@ -255,7 +255,7 @@ class MainActivity : AppCompatActivity() {
     /** Full-screen verification-message detail, like the SMS app's code card. */
     private fun showMailDetail(m: org.json.JSONObject, sender: String) {
         val status = when (m.optString("status")) {
-            "sent" -> "已转发给 Muse"
+            "sent" -> "已转发给智能体"
             "pending" -> "待转发"
             else -> "转发失败"
         }
@@ -397,17 +397,17 @@ class MainActivity : AppCompatActivity() {
             ?.setColor(color)
     }
 
-    /** Ask the system to add the "Muse 控制" QS tile (Android 13+); older versions edit tiles manually. */
+    /** Ask the system to add the "智能体控制" QS tile (Android 13+); older versions edit tiles manually. */
     private fun requestAddTile() {
         if (android.os.Build.VERSION.SDK_INT < 33) {
-            Toast.makeText(this, "下拉快捷面板 → 编辑 → 把「Muse 控制」拖出来", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, "下拉快捷面板 → 编辑 → 把「智能体控制」拖出来", Toast.LENGTH_LONG).show()
             return
         }
         val sbm = getSystemService(android.app.StatusBarManager::class.java)
         sbm.requestAddTileService(
             android.content.ComponentName(this, ControlTileService::class.java),
-            "Muse 控制",
-            android.graphics.drawable.Icon.createWithResource(this, R.drawable.ic_stat_muse),
+            "智能体控制",
+            android.graphics.drawable.Icon.createWithResource(this, R.drawable.ic_stat_agent),
             { it.run() },
         ) { result ->
             runOnUiThread {
@@ -416,7 +416,7 @@ class MainActivity : AppCompatActivity() {
                     when (result) {
                         android.app.StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ADDED -> "磁贴已添加，下拉快捷面板就能接管/交还"
                         android.app.StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED -> "磁贴已经在快捷面板里了"
-                        else -> "未添加，可下拉快捷面板 → 编辑 → 手动添加「Muse 控制」"
+                        else -> "未添加，可下拉快捷面板 → 编辑 → 手动添加「智能体控制」"
                     },
                     Toast.LENGTH_LONG,
                 ).show()
@@ -540,9 +540,9 @@ class MainActivity : AppCompatActivity() {
         (findViewById<android.view.View>(R.id.statusDot).background as? android.graphics.drawable.GradientDrawable)
             ?.setColor(dotColor)
         findViewById<TextView>(R.id.statusSummary).text = when {
-            takeover -> "你已接管 · Muse 已停手"
+            takeover -> "你已接管 · 智能体已停手"
             svc == null -> "无障碍服务未开启"
-            connected -> "已连接 · Muse 可控制"
+            connected -> "已连接 · 智能体可控制"
             svc.hub.enabled -> "连接中…"
             else -> "未连接"
         }
@@ -555,7 +555,7 @@ class MainActivity : AppCompatActivity() {
             "通知权限（原子岛/通知栏接管）: " + if (notificationPermitted()) "已允许" else "未允许，点这里申请"
         findViewById<Button>(R.id.writeSettings).text = "修改系统设置（不要给）: " + if (Settings.System.canWrite(this)) "已授予" else "未授予（保持这样）"
         findViewById<Button>(R.id.takeover).text =
-            if (Prefs.takeover(this)) "你已接管 · 点此交还 Muse" else "接管手机（让 Muse 停手）"
+            if (Prefs.takeover(this)) "你已接管 · 点此交还智能体" else "接管手机（让智能体停手）"
         log.text = Status.lines().asReversed().joinToString("\n")
     }
 }

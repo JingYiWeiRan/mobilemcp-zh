@@ -48,11 +48,11 @@
                 <LinearLayout style="@style/Card">
                     <TextView style="@style/CardTitle" android:text="控制" />
                     <TextView style="@style/Hint"
-                        android:text="接管后 Muse 立刻停手，直到你交还。通知栏和快捷面板磁贴里也能接管/交还，状态变化会自动通知 Muse，不用在聊天里说。" />
+                        android:text="接管后智能体立刻停手，直到你交还。通知栏和快捷面板磁贴里也能接管/交还，状态变化会自动通知智能体，不用在聊天里说。" />
                     <Button android:id="@+id/takeover" style="@style/BtnPrimary"
-                        android:text="接管手机（让 Muse 停手）" />
+                        android:text="接管手机（让智能体停手）" />
                     <Button android:id="@+id/addTile" style="@style/BtnSecondary"
-                        android:text="把「Muse 控制」磁贴加到快捷面板" />
+                        android:text="把「智能体控制」磁贴加到快捷面板" />
                     <CheckBox android:id="@+id/backgroundOnly" style="@style/Check"
                         android:text="仅后台模式（不抢占屏幕操作）" />
                     <TextView style="@style/Hint"
@@ -127,7 +127,7 @@
                             android:text="开启无障碍服务" />
                     </LinearLayout>
                     <TextView style="@style/Hint"
-                        android:text="Muse 操作屏幕靠它。安卓13+ 先到「应用信息→右上角菜单→允许受限设置」，再来开启。" />
+                        android:text="智能体操作屏幕靠它。安卓13+ 先到「应用信息→右上角菜单→允许受限设置」，再来开启。" />
                     <Button android:id="@+id/appInfo" style="@style/BtnSecondary"
                         android:text="应用信息（允许受限设置）" />
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -141,7 +141,7 @@
                             android:text="允许后台运行（忽略电池优化）" />
                     </LinearLayout>
                     <TextView style="@style/Hint"
-                        android:text="不允许的话系统会杀掉连接，Muse 会突然掉线。" />
+                        android:text="不允许的话系统会杀掉连接，智能体会突然掉线。" />
                 </LinearLayout>
                 <LinearLayout style="@style/Card">
                     <TextView style="@style/CardTitle" android:text="通知与验证码" />
@@ -157,10 +157,10 @@
                     </LinearLayout>
                     <CheckBox android:id="@+id/otpAllowed" style="@style/Check" android:text="允许读取验证码" />
                     <TextView style="@style/Hint"
-                        android:text="开启后 Muse 能读取最近的验证码并帮你填，读取时会先在顶部胶囊提示「读取验证码」，不显示内容。" />
-                    <CheckBox android:id="@+id/otpForward" style="@style/Check" android:text="验证码通知转发给 Muse" />
+                        android:text="开启后智能体能读取最近的验证码并帮你填，读取时会先在顶部胶囊提示「读取验证码」，不显示内容。" />
+                    <CheckBox android:id="@+id/otpForward" style="@style/Check" android:text="验证码通知转发给智能体" />
                     <TextView style="@style/Hint"
-                        android:text="有验证码的通知一到就转发给 Muse 并记入「信箱」，转发时顶部胶囊提示，不显示验证码本身。需同时开启上面的「允许读取验证码」。" />
+                        android:text="有验证码的通知一到就转发给智能体并记入「信箱」，转发时顶部胶囊提示，不显示验证码本身。需同时开启上面的「允许读取验证码」。" />
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                         android:layout_marginTop="10dp" android:gravity="center_vertical"
                         android:orientation="horizontal">
@@ -216,7 +216,7 @@
             </LinearLayout>
         </ScrollView>
 
-        <!-- 信箱：转发给 Muse 的验证码通知记录，短信结构 + App 深色主题 -->
+        <!-- 信箱：转发给智能体的验证码通知记录，短信结构 + App 深色主题 -->
         <ScrollView android:id="@+id/pageMail" android:layout_width="match_parent"
             android:layout_height="match_parent" android:background="#0F1115" android:visibility="gone">
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -320,7 +320,7 @@
                 android:paddingBottom="20dp">
                 <LinearLayout style="@style/Card">
                     <TextView style="@style/CardTitle" android:text="日志" />
-                    <TextView style="@style/Hint" android:text="最近的连接与操作记录，出问题时把这一页截图发给 Muse 就行。长按可选中复制。" />
+                    <TextView style="@style/Hint" android:text="最近的连接与操作记录，出问题时把这一页截图发给智能体就行。长按可选中复制。" />
                     <TextView android:id="@+id/log" android:layout_width="match_parent"
                         android:layout_height="wrap_content" android:layout_marginTop="8dp"
                         android:fontFamily="monospace" android:textColor="#7C8698"

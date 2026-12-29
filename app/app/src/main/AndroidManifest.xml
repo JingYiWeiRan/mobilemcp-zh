@@ -56,8 +56,8 @@
         <service
             android:name=".ControlTileService"
             android:exported="true"
-            android:label="Muse 控制"
-            android:icon="@drawable/ic_stat_muse"
+            android:label="智能体控制"
+            android:icon="@drawable/ic_stat_agent"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>
                 <action android:name="android.service.quicksettings.action.QS_TILE" />

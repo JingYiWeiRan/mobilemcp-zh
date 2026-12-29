@@ -27,7 +27,7 @@ object OtpExtract {
 
 /**
  * Local mailbox of forwarded OTP notifications, so the owner can see on
- * the phone what was forwarded to Muse, and Muse can read it back like
+ * the phone what was forwarded to the agent, which can read it back like
  * mail (mailbox.list). Persisted in SharedPreferences as a JSON array,
  * newest first, capped at [MAX_ENTRIES] with oldest dropped.
  *

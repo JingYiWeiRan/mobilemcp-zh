@@ -306,7 +306,7 @@ class ControlIndicator(private val svc: MobileAccessibilityService) {
 
     /**
      * Brief capsule notice for events the owner should see (e.g. 验证码已转发
-     * 给 Muse — act only, never the code). Shows even while taken over.
+     * 给智能体 — act only, never the code). Shows even while taken over.
      */
     fun showNotice(text: String) {
         if (suppressed()) return

@@ -103,7 +103,7 @@ class MobileNotificationListener : NotificationListenerService() {
 
     /**
      * Owner-requested forwarding: a notification carrying a verification
-     * code is reported to Muse over the hub (event otp_notification) and
+     * code is reported to the agent over the hub (event otp_notification) and
      * recorded in the local mailbox. Requires both 允许读取验证码 and
      * 验证码通知转发 switches. Own notifications, group summaries and
      * ongoing entries never forward; non-OTP notifications never forward.
@@ -137,7 +137,7 @@ class MobileNotificationListener : NotificationListenerService() {
         val sent = MobileAccessibilityService.instance?.hub
             ?.sendOtpEvent(app, title, code, sbn.postTime) ?: false
         if (sent) ForwardMailbox.setStatus(this, id, "sent")
-        Status.log("验证码通知已${if (sent) "转发给 Muse" else "记入信箱待发"}（$app）")
+        Status.log("验证码通知已${if (sent) "转发给智能体" else "记入信箱待发"}（$app）")
         // No top capsule here: it would cover the real island showing the
         // code to the owner. Plain shade notification instead (owner asked
         // to keep the 已转发提示, just not on the island).

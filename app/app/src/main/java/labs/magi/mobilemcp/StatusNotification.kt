@@ -26,27 +26,27 @@ object StatusNotificationState {
     }
 
     fun title(mode: Mode, intent: String): String = when (mode) {
-        Mode.TAKEOVER -> "你已接管，Muse 已停手"
+        Mode.TAKEOVER -> "你已接管，智能体已停手"
         Mode.CONTROLLING -> intent.ifBlank { "操作手机" }
-        Mode.IDLE -> "Muse 已连接 · 待命"
-        Mode.DISCONNECTED -> "Muse 未连接"
+        Mode.IDLE -> "智能体已连接 · 待命"
+        Mode.DISCONNECTED -> "智能体未连接"
     }
 
     fun text(mode: Mode): String = when (mode) {
-        Mode.TAKEOVER -> "Muse 的操作指令会被拒绝，直到你交还控制"
-        Mode.CONTROLLING -> "Muse 正在操作"
-        Mode.IDLE -> "暂无操作；点「接管」可随时让 Muse 停手"
+        Mode.TAKEOVER -> "智能体的操作指令会被拒绝，直到你交还控制"
+        Mode.CONTROLLING -> "智能体正在操作"
+        Mode.IDLE -> "暂无操作；点「接管」可随时让智能体停手"
         Mode.DISCONNECTED -> "打开 App 检查连接"
     }
 
     /** Shade action button: 接管 unless already taken over, then 交还. */
     fun actionLabel(mode: Mode): String =
-        if (mode == Mode.TAKEOVER) "交还控制" else "接管（让 Muse 停手）"
+        if (mode == Mode.TAKEOVER) "交还控制" else "接管（让智能体停手）"
 }
 
 /**
  * Persistent silent shade notification carrying the connection status, so
- * the owner can always see (and stop/continue Muse) from the notification
+ * the owner can always see (and stop/continue the agent) from the notification
  * shade without any always-on floating window. One ongoing notification,
  * updated in place on every state change: 未连接 / 已连接·待命 /
  * 操作中（当前意图）/ 你已接管， always with a 接管/交还 action button and
@@ -128,7 +128,7 @@ object StatusNotification {
                         FORWARD_CHANNEL_ID, "验证码转发提示",
                         NotificationManager.IMPORTANCE_LOW,
                     ).apply {
-                        description = "验证码转发给 Muse 后在通知栏提示，不遮挡原子岛"
+                        description = "验证码转发给智能体后在通知栏提示，不遮挡原子岛"
                         setShowBadge(false)
                         setSound(null, null)
                         enableVibration(false)
@@ -137,8 +137,8 @@ object StatusNotification {
                 nm.notify(
                     FORWARD_NOTIFICATION_ID,
                     Notification.Builder(appCtx, FORWARD_CHANNEL_ID)
-                        .setSmallIcon(R.drawable.ic_stat_muse)
-                        .setContentTitle(if (sent) "验证码已转发给 Muse" else "验证码已记入信箱待发")
+                        .setSmallIcon(R.drawable.ic_stat_agent)
+                        .setContentTitle(if (sent) "验证码已转发给智能体" else "验证码已记入信箱待发")
                         .setContentText("来源：$app · 点开查看信箱")
                         .setContentIntent(openAppIntent(appCtx))
                         .setAutoCancel(true)
@@ -178,7 +178,7 @@ object StatusNotification {
     private fun build(ctx: Context, mode: StatusNotificationState.Mode): Notification {
         val openApp = openAppIntent(ctx)
         val builder = Notification.Builder(ctx, CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_stat_muse)
+            .setSmallIcon(R.drawable.ic_stat_agent)
             .setContentTitle(StatusNotificationState.title(mode, lastIntent))
             .setContentText(StatusNotificationState.text(mode))
             .setContentIntent(openApp)
@@ -200,7 +200,7 @@ object StatusNotification {
                 ),
             )
         if (mode == StatusNotificationState.Mode.CONTROLLING) {
-            builder.setLargeIcon(Icon.createWithResource(ctx, R.drawable.ic_stat_muse))
+            builder.setLargeIcon(Icon.createWithResource(ctx, R.drawable.ic_stat_agent))
             // Protocol has only show (0) and unmount (2); updates re-post 0.
             builder.addExtras(islandExtras(ctx))
         } else if (capsuleActive) {
@@ -214,14 +214,14 @@ object StatusNotification {
      * Full vivo OriginIsland extras for the controlling state. One shared
      * [Icon] instance goes into every bundle, as upstream sends it — a
      * per-bundle mismatch is how an island ends up with a blank side.
-     * Title is the short brand ("Muse", also the capsule/left text);
+     * Title is the short brand ("智能体", also the capsule/left text);
      * content is the current intent (right capsule text).
      */
     private fun islandExtras(ctx: Context): Bundle {
-        val icon = Icon.createWithResource(ctx, R.drawable.ic_stat_muse)
-        val title = "Muse"
+        val icon = Icon.createWithResource(ctx, R.drawable.ic_stat_agent)
+        val title = "智能体"
         val content = lastIntent
-        val subText = "Muse 正在操作"
+        val subText = "智能体正在操作"
         val accent = 0xFFFF7A45.toInt()
         val baseInfos = Bundle().apply {
             putCharSequence("notification.superx.baseInfos.title", title)
@@ -311,7 +311,7 @@ object StatusNotification {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
         return Notification.Action.Builder(
-            Icon.createWithResource(ctx, R.drawable.ic_stat_muse), label, pi,
+            Icon.createWithResource(ctx, R.drawable.ic_stat_agent), label, pi,
         ).build()
     }
 
@@ -326,8 +326,8 @@ object StatusNotification {
         // Same channel id as before (importance cannot be raised after
         // creation); re-creating updates the visible name/description.
         nm.createNotificationChannel(
-            NotificationChannel(CHANNEL_ID, "Muse 连接状态", NotificationManager.IMPORTANCE_LOW).apply {
-                description = "常驻显示 Muse 的连接状态（待命/操作中/已接管），可点按钮接管或交还"
+            NotificationChannel(CHANNEL_ID, "智能体连接状态", NotificationManager.IMPORTANCE_LOW).apply {
+                description = "常驻显示智能体的连接状态（待命/操作中/已接管），可点按钮接管或交还"
                 setShowBadge(false)
                 setSound(null, null)
                 enableVibration(false)

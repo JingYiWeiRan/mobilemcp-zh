@@ -10,10 +10,10 @@ import android.service.quicksettings.TileService
 object TakeoverState {
     fun toggled(current: Boolean): Boolean = !current
     fun tileSubtitle(takeover: Boolean): String =
-        if (takeover) "已接管 · Muse 停手" else "Muse 可控制"
+        if (takeover) "已接管 · 智能体停手" else "智能体可控制"
     fun capsuleText(takeover: Boolean, intent: String): String =
         if (takeover) "你已接管" else intent
-    /** Label of the button beside the capsule: take over while Muse drives, hand back while taken over. */
+    /** Label of the button beside the capsule: take over while the agent drives, hand back while taken over. */
     fun buttonText(takeover: Boolean): String = if (takeover) "交还" else "接管"
 }
 
@@ -32,7 +32,7 @@ object TakeoverController {
         val changed = Prefs.takeover(app) != on
         Prefs.setTakeover(app, on)
         if (changed) {
-            // Push the change to Muse via the hub; queue it if offline so
+            // Push the change to the agent via the hub; queue it if offline so
             // the owner never has to announce takeover/hand-back in chat.
             val event = if (on) "takeover_on" else "takeover_off"
             val sent = MobileAccessibilityService.instance?.hub?.sendEvent(event) ?: false

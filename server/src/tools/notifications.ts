@@ -9,7 +9,7 @@ export function registerNotificationTools(mcp: McpServer, bridge: Bridge): void 
     inputSchema: { package: z.string().max(200).optional(), query: z.string().max(200).optional(), limit: z.number().int().min(1).max(100).optional().describe('Default 30.'), includeOngoing: z.boolean().optional().describe('Include persistent/ongoing notifications; default false.') },
   }, async args => bridgeCall(bridge, 'notifications.list', args));
   mcp.registerTool('get_forwarded_messages', {
-    description: 'Read the phone mailbox of OTP notifications forwarded to Muse (newest first), like reading mail: time, source app, title, summary, code and forward status (sent/pending/failed).',
+    description: 'Read the phone mailbox of OTP notifications forwarded to the agent (newest first), like reading mail: time, source app, title, summary, code and forward status (sent/pending/failed).',
     inputSchema: { limit: z.number().int().min(1).max(200).optional().describe('Default 50.'), ...intentSchema },
   }, async args => bridgeCall(bridge, 'mailbox.list', args));
   mcp.registerTool('open_notification', {

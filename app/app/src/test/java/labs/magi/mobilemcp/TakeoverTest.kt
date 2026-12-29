@@ -21,8 +21,8 @@ class TakeoverTest {
     }
 
     @Test fun labelsReflectTakeoverState() {
-        assertEquals("已接管 · Muse 停手", TakeoverState.tileSubtitle(true))
-        assertEquals("Muse 可控制", TakeoverState.tileSubtitle(false))
+        assertEquals("已接管 · 智能体停手", TakeoverState.tileSubtitle(true))
+        assertEquals("智能体可控制", TakeoverState.tileSubtitle(false))
         assertEquals("你已接管", TakeoverState.capsuleText(true, "打开支付宝"))
         assertEquals("接管", TakeoverState.buttonText(false))
         assertEquals("交还", TakeoverState.buttonText(true))
@@ -54,12 +54,12 @@ class StatusNotificationStateTest {
     }
 
     @Test fun titlesAndActionsReflectMode() {
-        assertEquals("Muse 未连接", StatusNotificationState.title(StatusNotificationState.Mode.DISCONNECTED, ""))
-        assertEquals("Muse 已连接 · 待命", StatusNotificationState.title(StatusNotificationState.Mode.IDLE, ""))
+        assertEquals("智能体未连接", StatusNotificationState.title(StatusNotificationState.Mode.DISCONNECTED, ""))
+        assertEquals("智能体已连接 · 待命", StatusNotificationState.title(StatusNotificationState.Mode.IDLE, ""))
         assertEquals("打开支付宝", StatusNotificationState.title(StatusNotificationState.Mode.CONTROLLING, "打开支付宝"))
-        assertEquals("你已接管，Muse 已停手", StatusNotificationState.title(StatusNotificationState.Mode.TAKEOVER, "打开支付宝"))
-        assertEquals("接管（让 Muse 停手）", StatusNotificationState.actionLabel(StatusNotificationState.Mode.IDLE))
-        assertEquals("接管（让 Muse 停手）", StatusNotificationState.actionLabel(StatusNotificationState.Mode.CONTROLLING))
+        assertEquals("你已接管，智能体已停手", StatusNotificationState.title(StatusNotificationState.Mode.TAKEOVER, "打开支付宝"))
+        assertEquals("接管（让智能体停手）", StatusNotificationState.actionLabel(StatusNotificationState.Mode.IDLE))
+        assertEquals("接管（让智能体停手）", StatusNotificationState.actionLabel(StatusNotificationState.Mode.CONTROLLING))
         assertEquals("交还控制", StatusNotificationState.actionLabel(StatusNotificationState.Mode.TAKEOVER))
     }
 }
