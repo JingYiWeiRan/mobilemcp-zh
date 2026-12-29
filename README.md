@@ -16,6 +16,17 @@ MobileMCP is for people who want an agent (Claude Code, Cursor, any MCP client) 
 
 [![CI](https://github.com/JingYiWeiRan/mobilemcp-zh/actions/workflows/ci.yml/badge.svg)](https://github.com/JingYiWeiRan/mobilemcp-zh/actions/workflows/ci.yml) 每次推送自动跑服务端类型检查/构建、Python 工具测试、安卓单元测试与 APK 构建。CI 产物 `mobilemcp-ci-debug-apk` 为 CI debug 签名，仅验证可构建，**不能覆盖安装**到正式签名版上。
 
+## 界面截图
+
+<p align="center">
+  <img src="docs/screenshots/home.jpg" width="200" alt="首页：状态、接管控制与仿岛位置微调">
+  <img src="docs/screenshots/permissions.jpg" width="200" alt="权限页：无障碍、后台运行、通知与验证码">
+  <img src="docs/screenshots/connection.jpg" width="200" alt="连接页：Hub 地址、设备名与设备令牌">
+  <img src="docs/screenshots/mailbox.jpg" width="200" alt="信箱：验证码通知转发记录">
+</p>
+
+<p align="center">首页 · 权限 · 连接 · 信箱（v0.6.20，模拟器截图，地址与令牌为占位示例）</p>
+
 ```
 agent (Claude Code, Codex, …) ──stdio──▶ mobilemcp ──IPC──▶ mobilemcp-hub ◀──WebSocket── MobileMCP app (phone)
                                ──HTTP /mcp (hosted)──▶      ──HTTP / ──▶ dashboard
