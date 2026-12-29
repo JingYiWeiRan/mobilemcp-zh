@@ -46,13 +46,13 @@ jobs:
             sleep 5
             mkdir -p screenshots
             adb exec-out screencap -p > screenshots/home.png
-            adb shell input tap 324 2280
+            adb shell input tap 405 2280
             sleep 2
             adb exec-out screencap -p > screenshots/permissions.png
-            adb shell input tap 540 2280
+            adb shell input tap 675 2280
             sleep 2
             adb exec-out screencap -p > screenshots/connection.png
-            adb shell input tap 756 2280
+            adb shell input tap 945 2280
             sleep 2
             adb exec-out screencap -p > screenshots/mailbox.png
             ls -lh screenshots
