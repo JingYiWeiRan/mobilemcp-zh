@@ -11,8 +11,8 @@ android {
         applicationId = "labs.magi.mobilemcp"
         minSdk = 30
         targetSdk = 35
-        versionCode = 29
-        versionName = "0.6.21"
+        versionCode = 30
+        versionName = "0.6.22"
         // Prefilled hub URL for personal builds: ./gradlew -PdefaultHubUrl=wss://hub.example.com assembleRelease
         buildConfigField("String", "DEFAULT_HUB_URL", "\"${project.findProperty("defaultHubUrl") ?: ""}\"")
     }

@@ -23,4 +23,12 @@ class OtpExtractTest {
     @Test fun fourDigitCode() {
         assertEquals("8812", OtpExtract.extract("登录校验码：8812"))
     }
+    @Test fun distantNumberNotCode() {
+        // Chat notification mentioning 验证码 far from an unrelated number.
+        assertNull(OtpExtract.extract("短信验证码登录这条路走不通，换个方式继续，手机号尾号 7572 那个账号先放一放"))
+        assertNull(OtpExtract.extract("华为云登录态已过期（2026-12-29 检查），需要重新用短信验证码登录原账号"))
+    }
+    @Test fun codeBeforeKeyword() {
+        assertEquals("679867", OtpExtract.extract("【腾讯科技】679867（微信公众平台验证码，十分钟内有效）"))
+    }
 }

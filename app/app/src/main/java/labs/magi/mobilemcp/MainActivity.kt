@@ -16,8 +16,6 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 
 class MainActivity : AppCompatActivity() {
-    private lateinit var status: TextView
-    private lateinit var log: TextView
     private lateinit var hubUrl: EditText
     private lateinit var deviceName: EditText
     private lateinit var token: EditText
@@ -28,24 +26,10 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
-        status = findViewById(R.id.status); log = findViewById(R.id.log)
         hubUrl = findViewById(R.id.hubUrl); deviceName = findViewById(R.id.deviceName); token = findViewById(R.id.token)
         autoConnect = findViewById(R.id.autoConnect); connect = findViewById(R.id.connect)
 
         hubUrl.setText(Prefs.hubUrl(this).ifEmpty { BuildConfig.DEFAULT_HUB_URL }); deviceName.setText(Prefs.name(this)); token.setText(Prefs.token(this)); autoConnect.isChecked = Prefs.autoConnect(this)
-        findViewById<CheckBox>(R.id.commandsAllowed).apply {
-            isChecked = Prefs.commandsAllowed(this@MainActivity)
-            setOnCheckedChangeListener { _, checked ->
-                Prefs.setCommandsAllowed(this@MainActivity, checked)
-                if (!checked) PrivilegedCommands.disconnect(this@MainActivity)
-            }
-        }
-        findViewById<Button>(R.id.shizukuPermission).setOnClickListener {
-            try {
-                if (!rikka.shizuku.Shizuku.pingBinder()) Toast.makeText(this, "Start Shizuku first using its Wireless debugging setup", Toast.LENGTH_LONG).show()
-                else rikka.shizuku.Shizuku.requestPermission(701)
-            } catch (_: Exception) { Toast.makeText(this, "Shizuku 不可用", Toast.LENGTH_LONG).show() }
-        }
         findViewById<CheckBox>(R.id.otpAllowed).apply {
             isChecked = Prefs.otpAllowed(this@MainActivity)
             setOnCheckedChangeListener { _, checked -> Prefs.setOtpAllowed(this@MainActivity, checked) }
@@ -92,7 +76,6 @@ class MainActivity : AppCompatActivity() {
                 else -> startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
             }
         }
-        findViewById<Button>(R.id.writeSettings).setOnClickListener { startActivity(Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS, Uri.parse("package:$packageName"))) }
         findViewById<Button>(R.id.battery).setOnClickListener {
             val pm = getSystemService(PowerManager::class.java)
             if (pm.isIgnoringBatteryOptimizations(packageName)) { Toast.makeText(this, "已经允许了", Toast.LENGTH_SHORT).show(); return@setOnClickListener }
@@ -108,7 +91,6 @@ class MainActivity : AppCompatActivity() {
             render()
         }
         findViewById<Button>(R.id.addTile).setOnClickListener { requestAddTile() }
-        findViewById<TextView>(R.id.version).text = "当前版本：${BuildConfig.VERSION_NAME}（${BuildConfig.VERSION_CODE}）"
         findViewById<TextView>(R.id.versionTop).text = "v${BuildConfig.VERSION_NAME}"
         findViewById<Button>(R.id.checkUpdate).setOnClickListener { checkUpdate() }
         setupNav()
@@ -119,7 +101,7 @@ class MainActivity : AppCompatActivity() {
     // visibility so each page keeps its scroll/input state. Selected = orange.
     private var currentPage = 0
     private fun setupNav() {
-        val navs = listOf(R.id.navHome, R.id.navPerm, R.id.navConn, R.id.navMail, R.id.navLog)
+        val navs = listOf(R.id.navHome, R.id.navPerm, R.id.navConn, R.id.navMail)
         navs.forEachIndexed { i, id -> findViewById<android.view.View>(id).setOnClickListener { showPage(i) } }
         showPage(0)
     }
@@ -128,9 +110,9 @@ class MainActivity : AppCompatActivity() {
         findViewById<android.view.View>(R.id.headerBar).visibility = android.view.View.VISIBLE
         findViewById<android.view.View>(R.id.bottomNav).visibility = android.view.View.VISIBLE
         findViewById<android.view.View>(R.id.pageMailDetail).visibility = android.view.View.GONE
-        val pages = listOf(R.id.pageHome, R.id.pagePerm, R.id.pageConn, R.id.pageMail, R.id.pageLog)
-        val icons = listOf(R.id.navHomeIcon, R.id.navPermIcon, R.id.navConnIcon, R.id.navMailIcon, R.id.navLogIcon)
-        val labels = listOf(R.id.navHomeLabel, R.id.navPermLabel, R.id.navConnLabel, R.id.navMailLabel, R.id.navLogLabel)
+        val pages = listOf(R.id.pageHome, R.id.pagePerm, R.id.pageConn, R.id.pageMail)
+        val icons = listOf(R.id.navHomeIcon, R.id.navPermIcon, R.id.navConnIcon, R.id.navMailIconIcon)
+        val labels = listOf(R.id.navHomeLabel, R.id.navPermLabel, R.id.navConnLabel, R.id.navMailLabelLabel)
         val selected = android.graphics.Color.rgb(0xFF, 0x7A, 0x45)
         val normal = android.graphics.Color.rgb(0x8E, 0x9A, 0xAF)
         pages.forEachIndexed { i, id ->
@@ -315,7 +297,7 @@ class MainActivity : AppCompatActivity() {
         // Detail takes the whole screen like the SMS app: no app header/nav.
         findViewById<android.view.View>(R.id.headerBar).visibility = android.view.View.GONE
         findViewById<android.view.View>(R.id.bottomNav).visibility = android.view.View.GONE
-        listOf(R.id.pageHome, R.id.pagePerm, R.id.pageConn, R.id.pageMail, R.id.pageLog)
+        listOf(R.id.pageHome, R.id.pagePerm, R.id.pageConn, R.id.pageMail)
             .forEach { findViewById<android.view.View>(it).visibility = android.view.View.GONE }
         findViewById<android.view.View>(R.id.pageMailDetail).visibility = android.view.View.VISIBLE
     }
@@ -513,7 +495,6 @@ class MainActivity : AppCompatActivity() {
 
     private fun render() {
         val svc = MobileAccessibilityService.instance
-        status.text = if (svc == null) "无障碍服务未开启，去「权限」页开启" else Status.state
         connect.text = if (svc?.hub?.enabled == true) "断开连接" else "连接"
         val green = android.graphics.Color.rgb(0x30, 0xD1, 0x58)
         val orange = android.graphics.Color.rgb(0xFF, 0x9F, 0x0A)
@@ -553,9 +534,7 @@ class MainActivity : AppCompatActivity() {
         }
         findViewById<Button>(R.id.notificationPermission).text =
             "通知权限: " + if (notificationPermitted()) "已允许" else "未允许，点这里申请"
-        findViewById<Button>(R.id.writeSettings).text = "修改系统设置: " + if (Settings.System.canWrite(this)) "已授予" else "未授予（保持这样）"
         findViewById<Button>(R.id.takeover).text =
             if (Prefs.takeover(this)) "已接管 · 点此交还" else "接管手机"
-        log.text = Status.lines().asReversed().joinToString("\n")
     }
 }
