@@ -43,17 +43,23 @@ jobs:
           script: |
             adb install -r app/app/build/outputs/apk/debug/app-debug.apk
             adb shell am start -n labs.magi.mobilemcp/.MainActivity
-            sleep 5
+            sleep 8
+            # Pixel Launcher 偶发 ANR 弹窗会挡住点按：检测到就点 Wait
+            adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+            if adb shell cat /sdcard/ui.xml | grep -q "isn't responding"; then
+              adb shell input tap 675 1340
+              sleep 3
+            fi
             mkdir -p screenshots
             adb exec-out screencap -p > screenshots/home.png
             adb shell input tap 405 2280
-            sleep 2
+            sleep 3
             adb exec-out screencap -p > screenshots/permissions.png
             adb shell input tap 675 2280
-            sleep 2
+            sleep 3
             adb exec-out screencap -p > screenshots/connection.png
             adb shell input tap 945 2280
-            sleep 2
+            sleep 3
             adb exec-out screencap -p > screenshots/mailbox.png
             ls -lh screenshots
 
