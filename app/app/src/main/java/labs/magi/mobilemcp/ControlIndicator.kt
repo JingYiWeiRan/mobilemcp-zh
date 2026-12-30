@@ -157,8 +157,9 @@ object IslandLayout {
         val labelStart = w - padPx - labelW
         return Plan(w, pillLeft, badgeStart, labelStart, labelW)
     }
-    /** Native island shows short status only: truncate intent to 8 chars. */
-    fun shortIntent(text:String): String = if (text.length>8) text.take(7)+"…" else text
+    /** Native island keeps the full text and scrolls it inside the pill
+     * (marquee) when it does not fit, instead of truncating. */
+    fun shortIntent(text:String): String = text
 }
 
 /**
@@ -440,6 +441,7 @@ class ControlIndicator(private val svc: MobileAccessibilityService) {
         relayoutFor(text)
         l.animate().alpha(0.35f).setDuration(90).withEndAction {
             l.text = text
+            l.isSelected = true
             l.animate().alpha(1f).setDuration(140).start()
         }.start()
     }
@@ -563,8 +565,11 @@ class ControlIndicator(private val svc: MobileAccessibilityService) {
             setTextSize(TypedValue.COMPLEX_UNIT_SP, textSp)
             letterSpacing = 0.02f
             maxLines = 1
-            ellipsize = android.text.TextUtils.TruncateAt.END
-            gravity = Gravity.CENTER_VERTICAL or Gravity.END
+            isSingleLine = true
+            ellipsize = android.text.TextUtils.TruncateAt.MARQUEE
+            marqueeRepeatLimit = -1
+            isSelected = true
+            gravity = Gravity.CENTER_VERTICAL or Gravity.START
             includeFontPadding = false
         }
         this.label = label

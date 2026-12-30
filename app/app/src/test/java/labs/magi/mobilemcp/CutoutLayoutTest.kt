@@ -70,7 +70,7 @@ class IslandLayoutTest {
     }
     @org.junit.Test fun shortIntentTruncated() {
         org.junit.Assert.assertEquals("打开支付宝", IslandLayout.shortIntent("打开支付宝"))
-        org.junit.Assert.assertEquals(8, IslandLayout.shortIntent("点击我的积分明细页面").length)
+        org.junit.Assert.assertEquals("点击我的积分明细页面", IslandLayout.shortIntent("点击我的积分明细页面"))
     }
     @org.junit.Test fun noCutoutCentred() {
         val p = plan(200,null,null)

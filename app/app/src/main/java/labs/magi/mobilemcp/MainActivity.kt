@@ -318,7 +318,7 @@ class MainActivity : AppCompatActivity() {
     private fun setupIslandCalibration() {
         fun renderOffset() {
             findViewById<TextView>(R.id.islandOffset).text =
-                "偏移：左右 ${Prefs.islandOffsetX(this)}dp · 上下 ${Prefs.islandOffsetY(this)}dp"
+                "左右 ${Prefs.islandOffsetX(this)}dp · 上下 ${Prefs.islandOffsetY(this)}dp"
         }
         fun preview() {
             val svc = MobileAccessibilityService.instance
@@ -336,7 +336,7 @@ class MainActivity : AppCompatActivity() {
         fun renderHeight() {
             val h = Prefs.islandHeightDp(this)
             findViewById<TextView>(R.id.islandHeight).text =
-                if (h == 0) "仿岛高度：自动（约 ${autoHeightDp()}dp）" else "仿岛高度：${h}dp"
+                if (h == 0) "高度：自动（约 ${autoHeightDp()}dp）" else "高度：${h}dp"
         }
         fun stepHeight(delta: Int) {
             val current = Prefs.islandHeightDp(this).let { if (it == 0) autoHeightDp() else it }
