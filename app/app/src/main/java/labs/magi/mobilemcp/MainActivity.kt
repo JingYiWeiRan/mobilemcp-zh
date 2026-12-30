@@ -135,7 +135,7 @@ class MainActivity : AppCompatActivity() {
             .getJSONArray("messages")
         if (messages.length() == 0) {
             list.addView(TextView(this).apply {
-                text = "📭\n\n暂无转发记录\n有验证码的通知到达后会自动转发给智能体，\n并出现在这里。"
+                text = "暂无转发记录\n有验证码的通知到达后会自动转发给智能体，并出现在这里。"
                 setTextColor(android.graphics.Color.rgb(0x9A, 0xA3, 0xB2)); textSize = 14.5f
                 setLineSpacing(0f, 1.3f)
                 gravity = android.view.Gravity.CENTER
