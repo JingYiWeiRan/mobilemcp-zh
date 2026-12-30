@@ -60,6 +60,8 @@
                         android:text="允许：智能体随时可控制。询问：每次会话第一次控制时在岛里问你，允许后自动操作，3 分钟没操作自动关闭。" />
                     <Button android:id="@+id/addTile" style="@style/BtnSecondary"
                         android:text="添加「智能体控制」磁贴" />
+                    <TextView style="@style/Hint"
+                        android:text="磁贴是下拉快捷面板里的开关：添加后点一下就能接管/交还，不用打开 App。" />
                     <CheckBox android:id="@+id/backgroundOnly" style="@style/Check"
                         android:text="仅后台模式" />
                     <Button android:id="@+id/checkUpdate" style="@style/BtnSecondary" android:text="检查更新" />
