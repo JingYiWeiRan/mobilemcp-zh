@@ -45,6 +45,19 @@
                         android:text="接管后智能体立刻停手，交还后恢复。也可在通知栏或快捷磁贴操作。" />
                     <Button android:id="@+id/takeover" style="@style/BtnPrimary"
                         android:text="接管手机" />
+                    <TextView style="@style/Label" android:text="智能体控制手机" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp" android:orientation="horizontal">
+                        <Button android:id="@+id/controlAllow" style="@style/BtnPrimary"
+                            android:layout_width="0dp" android:layout_weight="1"
+                            android:layout_marginTop="0dp" android:text="允许" />
+                        <Button android:id="@+id/controlAsk" style="@style/BtnSecondary"
+                            android:layout_width="0dp" android:layout_weight="1"
+                            android:layout_marginStart="10dp" android:layout_marginTop="0dp"
+                            android:minHeight="52dp" android:text="询问" />
+                    </LinearLayout>
+                    <TextView style="@style/Hint"
+                        android:text="允许：智能体随时可控制。询问：每次会话第一次控制时在岛里问你，允许后自动操作，3 分钟没操作自动关闭。" />
                     <Button android:id="@+id/addTile" style="@style/BtnSecondary"
                         android:text="添加「智能体控制」磁贴" />
                     <CheckBox android:id="@+id/backgroundOnly" style="@style/Check"

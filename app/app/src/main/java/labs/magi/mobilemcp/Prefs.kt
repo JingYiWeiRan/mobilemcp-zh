@@ -30,6 +30,11 @@ object Prefs {
     fun pendingTakeoverEvent(ctx: Context): String = p(ctx).getString("pendingTakeoverEvent", "") ?: ""
     fun setPendingTakeoverEvent(ctx: Context, value: String) { p(ctx).edit().putString("pendingTakeoverEvent", value).apply() }
 
+    /** Control mode: false = 允许 (agent controls freely, default), true = 询问
+     * (first control action of a session asks in the island). */
+    fun controlAsk(ctx: Context): Boolean = p(ctx).getBoolean("controlAsk", false)
+    fun setControlAsk(ctx: Context, value: Boolean) { p(ctx).edit().putBoolean("controlAsk", value).apply() }
+
     fun backgroundOnly(ctx: Context): Boolean = p(ctx).getBoolean("backgroundOnly", false)
     fun setBackgroundOnly(ctx: Context, value: Boolean) { p(ctx).edit().putBoolean("backgroundOnly", value).apply() }
 

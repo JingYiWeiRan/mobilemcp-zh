@@ -44,6 +44,7 @@ class MainActivity : AppCompatActivity() {
         }
         findViewById<Button>(R.id.mailBack).setOnClickListener { showPage(3) }
         setupIslandCalibration()
+        setupControlMode()
         findViewById<CheckBox>(R.id.backgroundOnly).apply {
             isChecked = Prefs.backgroundOnly(this@MainActivity)
             setOnCheckedChangeListener { _, checked -> Prefs.setBackgroundOnly(this@MainActivity, checked) }
@@ -315,6 +316,22 @@ class MainActivity : AppCompatActivity() {
     }
 
     /** Fake-island position calibration: 2dp steps, persisted, with live preview. */
+    /** 允许/询问 segmented toggle; selected side is the orange primary. */
+    private fun setupControlMode() {
+        val allow = findViewById<Button>(R.id.controlAllow)
+        val ask = findViewById<Button>(R.id.controlAsk)
+        fun renderMode() {
+            val askMode = Prefs.controlAsk(this)
+            allow.setBackgroundResource(if (askMode) R.drawable.bg_btn_secondary else R.drawable.bg_btn_primary)
+            ask.setBackgroundResource(if (askMode) R.drawable.bg_btn_primary else R.drawable.bg_btn_secondary)
+            allow.setTextColor(if (askMode) 0xFFE8ECF2.toInt() else 0xFFFFFFFF.toInt())
+            ask.setTextColor(if (askMode) 0xFFFFFFFF.toInt() else 0xFFE8ECF2.toInt())
+        }
+        allow.setOnClickListener { Prefs.setControlAsk(this, false); ControlGate.endSession(); renderMode() }
+        ask.setOnClickListener { Prefs.setControlAsk(this, true); ControlGate.endSession(); renderMode() }
+        renderMode()
+    }
+
     private fun setupIslandCalibration() {
         fun renderOffset() {
             findViewById<TextView>(R.id.islandOffset).text =

@@ -31,6 +31,7 @@ object TakeoverController {
         val app = ctx.applicationContext
         val changed = Prefs.takeover(app) != on
         Prefs.setTakeover(app, on)
+        if (on) ControlGate.endSession()
         if (changed) {
             // Push the change to the agent via the hub; queue it if offline so
             // the owner never has to announce takeover/hand-back in chat.

@@ -23,6 +23,19 @@ class Dispatcher(private val svc: MobileAccessibilityService) {
         if (!ExecutionPolicy.allowed(action, Prefs.backgroundOnly(svc))) {
             fail("BACKGROUND_ONLY", "This action uses the screen. Turn off Background only in the phone app to allow it.")
         }
+        // 询问 mode: first gated action of a session asks in the island;
+        // approval opens a session (idle timeout closes it, then ask again).
+        if (ControlGate.isGated(action)) {
+            val now = System.currentTimeMillis()
+            if (ControlGate.needsApproval(Prefs.controlAsk(svc), now)) {
+                if (!svc.indicator.requestApproval(IntentText.describe(action, params))) {
+                    fail("USER_DENIED", "用户未批准智能体控制手机（询问模式）。等用户批准后再操作，不要反复重试。")
+                }
+                ControlGate.approve(System.currentTimeMillis())
+            } else {
+                ControlGate.touch(now)
+            }
+        }
         // Show the owner what the agent is doing; status queries stay silent.
         if (ControlActions.isControlAction(action, params)) svc.indicator.pulse(IntentText.describe(action, params))
         return when (action) {

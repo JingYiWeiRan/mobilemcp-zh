@@ -15,7 +15,9 @@ import android.view.View
 import android.view.WindowManager
 import android.view.animation.DecelerateInterpolator
 import android.view.animation.OvershootInterpolator
+import android.widget.Button
 import android.widget.FrameLayout
+import android.widget.LinearLayout
 import android.widget.TextView
 
 /**
@@ -321,6 +323,89 @@ class ControlIndicator(private val svc: MobileAccessibilityService) {
             setLabel(text)
             if (view != null) handler.postDelayed(hideRunnable, HIDE_DELAY_MS)
         }
+    }
+
+    /**
+     * 询问 mode prompt: show an approval card under the island and block the
+     * calling (action) thread until the owner taps 允许/拒绝 or it times out.
+     * Returns true only on explicit approval.
+     */
+    fun requestApproval(intent: String): Boolean {
+        val latch = java.util.concurrent.CountDownLatch(1)
+        val result = java.util.concurrent.atomic.AtomicBoolean(false)
+        suppressUntilMs = 0L // the owner must see this prompt
+        handler.post {
+            handler.removeCallbacks(hideRunnable)
+            if (view == null) addView("请求控制手机")
+            setDot(takeover = false)
+            setLabel("请求控制手机")
+            val wm = svc.getSystemService(WindowManager::class.java)
+            fun cardButton(text: String, primary: Boolean, onClick: () -> Unit) = Button(svc).apply {
+                this.text = text
+                textSize = 15f
+                isAllCaps = false
+                setTextColor(if (primary) Color.WHITE else Color.rgb(0xE8, 0xEC, 0xF2))
+                background = GradientDrawable().apply {
+                    cornerRadius = dp(14).toFloat()
+                    setColor(if (primary) Color.rgb(0xFF, 0x6B, 0x35) else Color.rgb(0x26, 0x2A, 0x33))
+                }
+                layoutParams = LinearLayout.LayoutParams(0, dp(48), 1f)
+                setOnClickListener { onClick() }
+            }
+            val card = LinearLayout(svc).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(dp(18), dp(16), dp(18), dp(16))
+                background = GradientDrawable().apply {
+                    cornerRadius = dp(24).toFloat()
+                    setColor(Color.rgb(0x1C, 0x1E, 0x24))
+                    setStroke(dp(1), Color.argb(0x33, 0xFF, 0xFF, 0xFF))
+                }
+                addView(TextView(svc).apply {
+                    text = "智能体请求控制手机"
+                    textSize = 16f
+                    typeface = Typeface.DEFAULT_BOLD
+                    setTextColor(Color.rgb(0xF2, 0xF4, 0xF8))
+                })
+                addView(TextView(svc).apply {
+                    text = "想先$intent。允许后本次会话内自动操作，3 分钟没操作自动关闭，下次再问。"
+                    textSize = 13.5f
+                    setTextColor(Color.rgb(0x9A, 0xA3, 0xB2))
+                    setPadding(0, dp(6), 0, dp(14))
+                })
+                addView(LinearLayout(svc).apply {
+                    orientation = LinearLayout.HORIZONTAL
+                    addView(cardButton("拒绝", false) { result.set(false); latch.countDown() })
+                    addView(View(svc).apply { layoutParams = LinearLayout.LayoutParams(dp(10), 1) })
+                    addView(cardButton("允许", true) { result.set(true); latch.countDown() })
+                })
+            }
+            val params = WindowManager.LayoutParams(
+                dp(320), WindowManager.LayoutParams.WRAP_CONTENT,
+                WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+                    WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
+                PixelFormat.TRANSLUCENT,
+            ).apply {
+                gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
+                y = dp(Prefs.islandOffsetY(svc) + Prefs.islandHeightDp(svc).let { if (it == 0) 30 else it } + 14)
+            }
+            try {
+                wm.addView(card, params)
+                card.alpha = 0f; card.translationY = -dp(8).toFloat()
+                card.animate().alpha(1f).translationY(0f).setDuration(240).start()
+                Thread {
+                    latch.await(APPROVAL_TIMEOUT_MS, java.util.concurrent.TimeUnit.MILLISECONDS)
+                    handler.post {
+                        try { wm.removeView(card) } catch (_: Exception) {}
+                        handler.postDelayed(hideRunnable, HIDE_DELAY_MS)
+                    }
+                }.start()
+            } catch (_: Exception) {
+                latch.countDown()
+            }
+        }
+        latch.await(APPROVAL_TIMEOUT_MS + 2_000, java.util.concurrent.TimeUnit.MILLISECONDS)
+        return result.get()
     }
 
     /** Remove the capsule immediately, e.g. when the service unbinds. Safe from any thread. */
@@ -651,6 +736,7 @@ class ControlIndicator(private val svc: MobileAccessibilityService) {
         (value * svc.resources.displayMetrics.density).toInt()
 
     companion object {
+        const val APPROVAL_TIMEOUT_MS = 45_000L
         const val HIDE_DELAY_MS = 6_000L
     }
 }
