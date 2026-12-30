@@ -384,6 +384,7 @@ class MainActivity : AppCompatActivity() {
             setSize(dp(9), dp(9))
         }
         button.compoundDrawablePadding = dp(10)
+        button.setPadding(dp(16), button.paddingTop, dp(16), button.paddingBottom)
         button.setCompoundDrawablesRelativeWithIntrinsicBounds(dot, null, null, null)
     }
 
