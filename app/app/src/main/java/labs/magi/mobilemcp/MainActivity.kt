@@ -374,9 +374,17 @@ class MainActivity : AppCompatActivity() {
         renderOffset()
     }
 
-    private fun setDot(id: Int, color: Int) {
-        (findViewById<android.view.View>(id).background as? android.graphics.drawable.GradientDrawable)
-            ?.setColor(color)
+    /** Status dot lives inside its button (compound drawable) so every
+     * button on the page shares the same left edge. */
+    private fun setDot(buttonId: Int, color: Int) {
+        val button = findViewById<Button>(buttonId) ?: return
+        val dot = android.graphics.drawable.GradientDrawable().apply {
+            shape = android.graphics.drawable.GradientDrawable.OVAL
+            setColor(color)
+            setSize(dp(9), dp(9))
+        }
+        button.compoundDrawablePadding = dp(10)
+        button.setCompoundDrawablesRelativeWithIntrinsicBounds(dot, null, null, null)
     }
 
     /** Ask the system to add the "智能体控制" QS tile (Android 13+); older versions edit tiles manually. */
@@ -499,17 +507,17 @@ class MainActivity : AppCompatActivity() {
         val green = android.graphics.Color.rgb(0x30, 0xD1, 0x58)
         val orange = android.graphics.Color.rgb(0xFF, 0x9F, 0x0A)
         val gray = android.graphics.Color.rgb(0x8E, 0x9A, 0xAF)
-        setDot(R.id.dotAccessibility, if (svc != null) green else gray)
+        setDot(R.id.enableService, if (svc != null) green else gray)
         findViewById<Button>(R.id.enableService).text =
             "无障碍服务: " + if (svc != null) "已开启" else "未开启，点这里开启"
-        setDot(R.id.dotBattery, if (getSystemService(PowerManager::class.java)
+        setDot(R.id.battery, if (getSystemService(PowerManager::class.java)
                 .isIgnoringBatteryOptimizations(packageName)) green else gray)
-        setDot(R.id.dotNotificationAccess, when (MobileNotificationListener.state(this)) {
+        setDot(R.id.notificationAccess, when (MobileNotificationListener.state(this)) {
             MobileNotificationListener.AccessState.CONNECTED -> green
             MobileNotificationListener.AccessState.GRANTED_UNBOUND -> orange
             MobileNotificationListener.AccessState.NOT_GRANTED -> gray
         })
-        setDot(R.id.dotNotificationPermission, if (notificationPermitted()) green else gray)
+        setDot(R.id.notificationPermission, if (notificationPermitted()) green else gray)
         // Title status summary: coloured dot + one line.
         val takeover = Prefs.takeover(this)
         val connected = svc?.hub?.connected == true
